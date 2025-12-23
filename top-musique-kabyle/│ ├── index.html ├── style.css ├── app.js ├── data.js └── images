@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Top Musique Kabyle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🎧 Top Musique Kabyle</h1>
+  <input type="text" id="search" placeholder="Rechercher une chanson ou un artiste">
+</header>
+
+<main id="music-list"></main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+}
+
+header {
+  background: #008000;
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+#music-list {
+  padding: 15px;
+}
+
+.song {
+  background: white;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.song h3 {
+  margin: 5px 0;
+}
+
+iframe {
+  width: 100%;
+  height: 200px;
+  border-radius: 8px;
+}const songs = [
+  {
+    title: "A Vava Inouva",
+    artist: "Idir",
+    video: "https://www.youtube.com/embed/4bXz6Y1cJ4s"
+  },
+  {
+    title: "Avrid n tzemre",
+    artist: "Matoub Lounes",
+    video: "https://www.youtube.com/embed/VIDEO_ID"
+  },
+  {
+    title: "A yemma",
+    artist: "Takfarinas",
+    video: "https://www.youtube.com/embed/VIDEO_ID"
+  }const list = document.getElementById("music-list");
+const search = document.getElementById("search");
+
+function displaySongs(filter = "") {
+  list.innerHTML = "";
+
+  songs
+    .filter(song =>
+      song.title.toLowerCase().includes(filter) ||
+      song.artist.toLowerCase().includes(filter)
+    )
+    .forEach(song => {
+      list.innerHTML += `
+        <div class="song">
+          <h3>${song.title}</h3>
+          <p>${song.artist}</p>
+          <iframe src="${song.video}" allowfullscreen></iframe>
+        </div>
+      `;
+    });
+}
+
+search.addEventListener("input", e => {
+  displaySongs(e.target.value.toLowerCase());
+});
+
+displaySongs();
+];
